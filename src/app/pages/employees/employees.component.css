@@ -1,0 +1,152 @@
+.container {
+  padding: 25px;
+  background: #f1f5f9;
+  min-height: 100%;
+}
+
+h2 {
+  margin: 0 0 22px;
+  padding-bottom: 15px;
+  color: #0f766e;
+  border-bottom: 2px solid #14b8a6;
+  font-size: 25px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px #0d94881a;
+}
+
+a,
+button {
+  display: inline-block;
+  padding: 9px 13px;
+  color: #ffffff;
+  background: #0f766e;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+a:hover,
+button:hover {
+  background: #115e59;
+}
+
+.count {
+  margin: 15px 0;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table-container {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+th {
+  color: #ffffff;
+  background: #0f766e;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f0fdfa;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 9px;
+  color: #0f766e;
+  background: #ccfbf1;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.inactive {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+button.delete {
+  background: #dc2626;
+}
+
+button.delete:hover {
+  background: #b91c1c;
+}
+
+.empty {
+  padding: 25px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 15px 10px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  a {
+    align-self: flex-start;
+  }
+}

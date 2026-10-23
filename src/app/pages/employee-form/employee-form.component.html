@@ -1,0 +1,186 @@
+<div class="container">
+  <form [formGroup]="employeeForm" (ngSubmit)="save()">
+    <h2>{{ employeeId !== null ? "Edit Employee" : "Add Employee" }}</h2>
+
+    <div class="grid">
+      <div>
+        <label for="name">Full Name *</label>
+        <input id="name" formControlName="name" placeholder="Full name" />
+        @if (
+          employeeForm.controls.name.touched &&
+          employeeForm.controls.name.invalid
+        ) {
+          <small class="error">Name is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="username">Username *</label>
+        <input
+          id="username"
+          formControlName="username"
+          placeholder="Username"
+        />
+        @if (
+          employeeForm.controls.username.touched &&
+          employeeForm.controls.username.invalid
+        ) {
+          <small class="error">Username is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="email">Email *</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Email address"
+        />
+        @if (
+          employeeForm.controls.email.touched &&
+          employeeForm.controls.email.invalid
+        ) {
+          <small class="error">Enter a valid email address.</small>
+        }
+      </div>
+
+      <div>
+        <label for="phone">Phone *</label>
+        <input id="phone" formControlName="phone" placeholder="Phone number" />
+        @if (
+          employeeForm.controls.phone.touched &&
+          employeeForm.controls.phone.invalid
+        ) {
+          <small class="error">Phone is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="website">Website</label>
+        <input id="website" formControlName="website" placeholder="Website" />
+      </div>
+
+      <div>
+        <label for="street">Street *</label>
+        <input id="street" formControlName="street" placeholder="Street" />
+        @if (
+          employeeForm.controls.street.touched &&
+          employeeForm.controls.street.invalid
+        ) {
+          <small class="error">Street is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="suite">Suite / Flat</label>
+        <input id="suite" formControlName="suite" placeholder="Suite or flat" />
+      </div>
+
+      <div>
+        <label for="city">City *</label>
+        <input id="city" formControlName="city" placeholder="City" />
+        @if (
+          employeeForm.controls.city.touched &&
+          employeeForm.controls.city.invalid
+        ) {
+          <small class="error">City is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="zipcode">Zipcode *</label>
+        <input id="zipcode" formControlName="zipcode" placeholder="Zipcode" />
+        @if (
+          employeeForm.controls.zipcode.touched &&
+          employeeForm.controls.zipcode.invalid
+        ) {
+          <small class="error">Zipcode is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="companyName">Company Name *</label>
+        <input
+          id="companyName"
+          formControlName="companyName"
+          placeholder="Company name"
+        />
+        @if (
+          employeeForm.controls.companyName.touched &&
+          employeeForm.controls.companyName.invalid
+        ) {
+          <small class="error">Company name is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="department">Department *</label>
+        <input
+          id="department"
+          formControlName="department"
+          placeholder="Department"
+        />
+        @if (
+          employeeForm.controls.department.touched &&
+          employeeForm.controls.department.invalid
+        ) {
+          <small class="error">Department is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="designation">Designation *</label>
+        <input
+          id="designation"
+          formControlName="designation"
+          placeholder="Designation"
+        />
+        @if (
+          employeeForm.controls.designation.touched &&
+          employeeForm.controls.designation.invalid
+        ) {
+          <small class="error">Designation is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="salary">Salary (₹) *</label>
+        <input id="salary" type="number" min="0" formControlName="salary" />
+        @if (
+          employeeForm.controls.salary.touched &&
+          employeeForm.controls.salary.invalid
+        ) {
+          <small class="error">Salary must be zero or more.</small>
+        }
+      </div>
+
+      <div>
+        <label for="joiningDate">Joining Date *</label>
+        <input id="joiningDate" type="date" formControlName="joiningDate" />
+        @if (
+          employeeForm.controls.joiningDate.touched &&
+          employeeForm.controls.joiningDate.invalid
+        ) {
+          <small class="error">Joining date is required.</small>
+        }
+      </div>
+
+      <div>
+        <label for="status">Status *</label>
+        <select id="status" formControlName="status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">
+        {{ employeeId !== null ? "Update Employee" : "Save Employee" }}
+      </button>
+
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

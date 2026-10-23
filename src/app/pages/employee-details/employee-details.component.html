@@ -1,0 +1,70 @@
+<div class="container">
+  @if (employee; as emp) {
+    <div class="card">
+      <h2>Employee Details</h2>
+
+      <h3>Personal Information</h3>
+      <p>
+        <strong>ID</strong><span>{{ emp.id }}</span>
+      </p>
+      <p>
+        <strong>Name</strong><span>{{ emp.name }}</span>
+      </p>
+      <p>
+        <strong>Username</strong><span>{{ emp.username }}</span>
+      </p>
+      <p>
+        <strong>Email</strong><span>{{ emp.email }}</span>
+      </p>
+      <p>
+        <strong>Phone</strong><span>{{ emp.phone }}</span>
+      </p>
+      <p>
+        <strong>Website</strong><span>{{ emp.website }}</span>
+      </p>
+
+      <h3>Address</h3>
+      <p>
+        <strong>Street</strong><span>{{ emp.street }}</span>
+      </p>
+      <p>
+        <strong>Suite</strong><span>{{ emp.suite }}</span>
+      </p>
+      <p>
+        <strong>City</strong><span>{{ emp.city }}</span>
+      </p>
+      <p>
+        <strong>Zipcode</strong><span>{{ emp.zipcode }}</span>
+      </p>
+
+      <h3>Job Information</h3>
+      <p>
+        <strong>Company</strong><span>{{ emp.companyName }}</span>
+      </p>
+      <p>
+        <strong>Department</strong><span>{{ emp.department }}</span>
+      </p>
+      <p>
+        <strong>Designation</strong><span>{{ emp.designation }}</span>
+      </p>
+      <p>
+        <strong>Salary</strong><span>₹{{ emp.salary }}</span>
+      </p>
+      <p>
+        <strong>Joining Date</strong><span>{{ emp.joiningDate }}</span>
+      </p>
+      <p>
+        <strong>Status</strong>
+        <span class="status">{{ emp.status }}</span>
+      </p>
+
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+    </div>
+  } @else {
+    <div class="card">
+      <h2>Employee Not Found</h2>
+      <p>Employee data is not available for this ID.</p>
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+    </div>
+  }
+</div>

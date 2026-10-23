@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <a routerLink="/" class="brand">EmployeePro</a>
+
+  <div class="links">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Home
+    </a>
+
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/employees" routerLinkActive="active">Employees</a>
+
+      <span class="username">Welcome, {{ auth.getName() }}</span>
+
+      <button type="button" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>

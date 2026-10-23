@@ -1,0 +1,208 @@
+.home {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 0 20px;
+  color: #1e293b;
+}
+
+.page-header,
+.list-header,
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-header {
+  margin-bottom: 22px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  color: #0f766e;
+  font-size: 20px;
+}
+
+p {
+  margin: 5px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.card {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px #0f172a0d;
+}
+
+.list-header {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px #0d94881a;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+th {
+  color: #ffffff;
+  background: #0f766e;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f0fdfa;
+}
+
+.primary-btn,
+.details-btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primary-btn {
+  color: #ffffff;
+  background: #0f766e;
+}
+
+.primary-btn:hover {
+  background: #115e59;
+}
+
+.details-btn {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.details-btn:hover {
+  background: #99f6e4;
+}
+
+.empty {
+  padding: 25px;
+  color: #64748b;
+  text-align: center;
+}
+
+.pagination {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.pagination > span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pages button {
+  padding: 8px 11px;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pages button:hover:not(:disabled),
+.pages button.selected {
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.pages button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.welcome {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.welcome h1 {
+  color: #0f766e;
+}
+
+.welcome a {
+  margin: 15px 5px 0;
+}
+
+@media (max-width: 650px) {
+  .home {
+    padding: 0 10px;
+    margin: 18px auto;
+  }
+
+  .page-header,
+  .list-header,
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-header .primary-btn {
+    align-self: flex-start;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}

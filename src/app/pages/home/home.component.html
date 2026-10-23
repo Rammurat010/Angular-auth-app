@@ -1,0 +1,106 @@
+<div class="home">
+  @if (auth.isLoggedIn()) {
+    <div class="page-header">
+      <div>
+        <h1>Welcome, {{ auth.getName() }}!</h1>
+        <p>Manage and view your employees.</p>
+      </div>
+
+      <a routerLink="/employees/add" class="primary-btn">+ Add Employee</a>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <div>
+          <h2>Employee List</h2>
+          <p>Total employees: {{ filteredEmployees.length }}</p>
+        </div>
+
+        <input
+          type="text"
+          placeholder="Search name, email or phone..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange()"
+        />
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone Number</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (employee of paginatedEmployees; track employee.id) {
+              <tr>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.phone }}</td>
+                <td>
+                  <a
+                    class="details-btn"
+                    [routerLink]="['/employees/details', employee.id]"
+                  >
+                    Show Details
+                  </a>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty">No employees found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span>
+          Showing {{ startRecord }}–{{ endRecord }} of
+          {{ filteredEmployees.length }} employees
+        </span>
+
+        <div class="pages">
+          <button
+            type="button"
+            (click)="changePage(currentPage - 1)"
+            [disabled]="currentPage <= 1"
+          >
+            Previous
+          </button>
+
+          @for (page of pages; track page) {
+            <button
+              type="button"
+              [class.selected]="currentPage === page"
+              (click)="changePage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+
+          <button
+            type="button"
+            (click)="changePage(currentPage + 1)"
+            [disabled]="currentPage >= totalPages"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="card welcome">
+      <h1>Welcome to EmployeePro</h1>
+      <p>Please register or login to continue.</p>
+
+      <a routerLink="/register" class="primary-btn">Register</a>
+      <a routerLink="/login" class="details-btn">Login</a>
+    </div>
+  }
+</div>
